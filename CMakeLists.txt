@@ -20,6 +20,8 @@ qt_add_qml_module(appStreamsManager
     VERSION 1.0
     QML_FILES
         Main.qml
+        Dashboard.qml
+        DetectionOverlay.qml
     SOURCES
         videocontroller.h videocontroller.cpp
         videostream.h videostream.cpp
