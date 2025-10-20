@@ -1,8 +1,11 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+#include <QLoggingCategory>
 
 int main(int argc, char *argv[])
 {
+    QLoggingCategory::setFilterRules("*.multimedia.*=false");
+
     QGuiApplication app(argc, argv);
 
     QQmlApplicationEngine engine;
