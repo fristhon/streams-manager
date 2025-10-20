@@ -96,12 +96,35 @@ Window {
                 width: parent.width
                 spacing: 50
 
+                Menu {
+                    id: menu
+
+                    property QtObject stream
+
+                    function myOpen(stream) {
+                        menu.stream = stream
+                        menu.popup()
+                    }
+
+                    MenuItem {
+                        text: "Delete"
+                        onTriggered: videoController.removeStream(menu.stream)
+                    }
+
+                    MenuItem {
+                        text: menu.stream?.isDetecting ? "Stop Detection" : "Start Detection"
+                        onTriggered: {
+                            menu.stream.isDetecting = !menu.stream.isDetecting
+                        }
+                    }
+                }
+
                 Repeater {
                     model: videoController.streams
 
                     delegate: Rectangle {
-                        width: 500
-                        height: 300
+                        width: 700
+                        height: 400
 
                         color: "transparent"
                         radius: 5
@@ -163,46 +186,34 @@ Window {
                                 video.play()
                             }
 
-                            Menu {
-                                id: menu
-
-                                MenuItem {
-                                    text: "Delete"
-                                    onTriggered: videoController.removeStream(
-                                                     modelData)
-                                }
-                            }
-
                             MouseArea {
                                 anchors.fill: parent
                                 acceptedButtons: Qt.AllButtons
                                 onClicked: event => {
                                                if (event.button === Qt.RightButton) {
-                                                   menu.popup()
+                                                   menu.myOpen(modelData)
                                                }
                                            }
 
                                 Repeater {
-                                    model: modelData.boxes
+                                    model: modelData.detectionModel
                                     delegate: Rectangle {
-                                        x: modelData.x
-                                        y: modelData.y
-                                        width: modelData.width
-                                        height: modelData.height
+                                        x: box.x
+                                        y: box.y
+                                        width: box.width
+                                        height: box.height
                                         color: "transparent"
                                         border {
-                                            color: modelData.type === "person" ? "yellow" : "red"
-                                            width: 3
+                                            color: objectType === "Person" ? "yellow" : "blue"
+                                            width: 2
                                         }
 
                                         Text {
-                                            text: `(${modelData.type}) - ${Math.round(
-                                                      modelData.confidence * 100)}%`
-                                            font {
-                                                pixelSize: 16
-                                                bold: true
-                                            }
-                                            x: parent.width + 5
+                                            text: `ID: ${objectId} (${objectType}) - ${Math.round(
+                                                      confidence * 100)}%`
+                                            color: parent.border.color
+                                            font.pixelSize: 12
+                                            y: -18
                                         }
                                     }
                                 }

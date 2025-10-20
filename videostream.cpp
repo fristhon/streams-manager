@@ -7,6 +7,8 @@ VideoStream::VideoStream(const QString &name, const QString &source, QObject *pa
     m_name(name),
     m_source(source)
 {
+
+    m_detectionModel = new DetectionModel(this);
 }
 
 QString VideoStream::id() const
@@ -40,3 +42,24 @@ void VideoStream::setSource(const QString &source)
     }
 }
 
+DetectionModel* VideoStream::detectionModel() const
+{
+    return m_detectionModel;
+}
+
+bool VideoStream::isDetecting() const{
+    return m_isDetecting;
+}
+
+void VideoStream::setIsDetecting(bool status){
+    if(m_isDetecting != status){
+        m_isDetecting = status;
+        emit isDetectingChanged();
+
+        if(status) {
+            m_detectionModel->startSimulation();
+        } else {
+            m_detectionModel->stopSimulation();
+        }
+    }
+}

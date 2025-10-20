@@ -23,6 +23,7 @@ qt_add_qml_module(appStreamsManager
     SOURCES
         videocontroller.h videocontroller.cpp
         videostream.h videostream.cpp
+        detectionmodel.h detectionmodel.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
