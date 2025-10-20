@@ -9,6 +9,10 @@ Window {
     visible: true
     title: qsTr("Streams Manager")
 
+    VideoController {
+        id: videoController
+    }
+
     Flickable {
         anchors {
             fill: parent
@@ -34,35 +38,7 @@ Window {
                 spacing: 50
 
                 Repeater {
-
-                    // model: videoControler.streams
-                    model: [{
-                            "source": "file:C:\\Users\\fristhon\\Downloads\\f1.mp4"
-                        }, {
-                            "source": "file:C:\\Users\\fristhon\\Downloads\\f2.mp4"
-                        }, {
-                            "source": "file:C:\\Users\\fristhon\\Downloads\\f3.mp4",
-                            "boxes": [{
-                                    "id": 1,
-                                    "x": 100,
-                                    "y": 110,
-                                    "width": 20,
-                                    "height": 20,
-                                    "type": "ball",
-                                    "confidence": 0.85
-                                }]
-                        }, {
-                            "source": "file:C:\\Users\\fristhon\\Downloads\\f4.mp4",
-                            "boxes": [{
-                                    "id": 2,
-                                    "x": 120,
-                                    "y": 150,
-                                    "width": 30,
-                                    "height": 60,
-                                    "type": "person",
-                                    "confidence": 0.95
-                                }]
-                        }]
+                    model: videoController.streams
 
                     delegate: Rectangle {
 
