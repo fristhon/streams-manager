@@ -19,6 +19,7 @@ public:
 
 public slots:
     void addStream(const QString &name,const QString &source);
+    void removeStream(const VideoStream* stream);
 
 private:
     QList<VideoStream*> m_streams;
@@ -28,4 +29,4 @@ signals:
     void streamsChanged();
 };
 
-#endif // VIDEOCONTROLLER_H
+#endif
